@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>FACTSCROLL | Discover Something New</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#080b14;
+ --card:#111a2a;
+ --blue:#70b5ff;
+ --purple:#a88aff;
+ --text:#f5f7ff;
+ --muted:#98a4b9;
+ --border:#ffffff12;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+}
+button,input {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+
+nav {
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:#080b14eF;
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+ padding:17px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo {
+ font-family:'Space Grotesk';
+ font-size:21px;
+ font-weight:700;
+ letter-spacing:-1px;
+}
+.logo span {color:var(--blue)}
+
+.navright {display:flex;gap:20px;align-items:center}
+.navright a {font-size:12px;color:var(--muted)}
+.navright a:hover {color:white}
+
+.hero {
+ padding:75px 8% 60px;
+ background:
+ radial-gradient(ellipse at 80% 20%,#354d9140,transparent 50%),
+ radial-gradient(ellipse at 20% 80%,#533c8b24,transparent 45%);
+}
+.hero small {
+ color:var(--blue);
+ letter-spacing:3px;
+ font-size:10px;
+}
+.hero h1 {
+ font-family:'Space Grotesk';
+ font-size:clamp(45px,8vw,85px);
+ letter-spacing:-4px;
+ line-height:1.05;
+ margin:25px 0;
+}
+.gradient {
+ background:linear-gradient(100deg,#fff,#72baff,#ae8aff);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.hero p {
+ max-width:510px;
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.9;
+}
+.hero-buttons {display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn {
+ padding:13px 19px;
+ border-radius:9px;
+ border:1px solid var(--border);
+ color:white;
+ background:#ffffff09;
+ font-size:12px;
+ transition:.3s;
+}
+.btn.primary {
+ background:linear-gradient(110deg,#428fff,#9270ed);
+ border:0;
+}
+.btn:hover {transform:translateY(-3px)}
+
+.categories {
+ display:flex;
+ gap:9px;
+ padding:20px 7%;
+ overflow-x:auto;
+ border-top:1px solid var(--border);
+ border-bottom:1px solid var(--border);
+ background:#0c1220;
+}
+.categories button {
+ white-space:nowrap;
+ border:1px solid var(--border);
+ border-radius:30px;
+ padding:10px 16px;
+ background:transparent;
+ color:var(--muted);
+ font-size:11px;
+}
+.categories button.active {
+ background:#254c7c;
+ color:white;
+ border-color:#65aaff70;
+}
+
+.feed-wrap {
+ max-width:850px;
+ margin:auto;
+ padding:55px 20px;
+}
+.feed-heading {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:30px;
+}
+.feed-heading h2 {
+ font-family:'Space Grotesk';
+ font-size:28px;
+}
+.feed-heading span {color:var(--blue);font-size:11px}
+
+.fact {
+ background:linear-gradient(145deg,#141f32,#101625);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:30px;
+ margin-bottom:22px;
+ position:relative;
+ overflow:hidden;
+ transition:.3s;
+ animation:appear .7s ease both;
+}
+.fact:hover {
+ border-color:#70b5ff55;
+ transform:translateY(-4px);
+}
+.fact:after {
+ content:"";
+ position:absolute;
+ width:160px;height:160px;
+ border-radius:50%;
+ right:-90px;top:-90px;
+ background:#5b9dfb12;
+ pointer-events:none;
+}
+
+.fact-top {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:25px;
+}
+.category {
+ font-size:9px;
+ letter-spacing:2px;
+ color:#91c4ff;
+ background:#65aaff12;
+ border:1px solid #65aaff30;
+ padding:8px 12px;
+ border-radius:30px;
+}
+.fact-number {font-size:10px;color:#687891}
+
+.fact-emoji {
+ font-size:48px;
+ margin-bottom:18px;
+}
+.fact h3 {
+ font-family:'Space Grotesk';
+ font-size:clamp(22px,4vw,32px);
+ letter-spacing:-1px;
+ margin-bottom:14px;
+}
+.fact p {
+ color:#aab6ca;
+ font-size:14px;
+ line-height:1.95;
+ max-width:650px;
+}
+.fact-bottom {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ border-top:1px solid var(--border);
+ margin-top:25px;
+ padding-top:18px;
+}
+.fact-bottom small {
+ color:#72829b;
+ font-size:10px;
+}
+.actions {display:flex;gap:9px}
+.action {
+ background:#ffffff09;
+ color:#c7d6ec;
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:9px 13px;
+ font-size:11px;
+}
+.action.liked {color:#ff7eab;border-color:#ff7eab55}
+.action.saved {color:#83baff;border-color:#83baff55}
+
+.search-area {
+ display:flex;
+ gap:10px;
+ margin-bottom:25px;
+}
+.search-area input {
+ flex:1;
+ min-width:0;
+ background:#111a2a;
+ color:white;
+ border:1px solid var(--border);
+ padding:14px;
+ border-radius:9px;
+ outline:none;
+ font-size:12px;
+}
+.search-area input:focus {border-color:#70b5ff}
+
+.no-results {
+ display:none;
+ padding:40px 10px;
+ text-align:center;
+ color:var(--muted);
+}
+
+.creator {
+ margin:30px 0;
+ padding:35px;
+ border-radius:18px;
+ border:1px solid #a88aff40;
+ background:linear-gradient(120deg,#172746,#241b3b);
+}
+.creator-label {
+ color:#b9a4ff;
+ font-size:9px;
+ letter-spacing:3px;
+ margin-bottom:20px;
+}
+.creator-avatar {
+ width:55px;height:55px;
+ border-radius:50%;
+ background:linear-gradient(130deg,#65aaff,#a88aff);
+ display:grid;
+ place-items:center;
+ font-family:'Space Grotesk';
+ font-weight:700;
+ font-size:20px;
+ margin-bottom:20px;
+}
+.creator h2 {
+ font-family:'Space Grotesk';
+ font-size:25px;
+}
+.creator p {
+ color:#b5bfd1;
+ line-height:1.9;
+ font-size:13px;
+ margin-top:12px;
+ max-width:550px;
+}
+
+.load-more {
+ display:block;
+ margin:30px auto;
+}
+
+footer {
+ text-align:center;
+ border-top:1px solid var(--border);
+ padding:30px;
+ color:#77849a;
+ font-size:11px;
+ line-height:2;
+}
+footer span {color:var(--blue)}
+
+@keyframes appear {
+ from {opacity:0;transform:translateY(25px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:550px) {
+ nav {padding:16px 5%}
+ .navright {gap:12px}
+ .navright a {font-size:10px}
+ .hero {padding:65px 7%}
+ .hero h1 {letter-spacing:-2px}
+ .feed-wrap {padding:35px 13px}
+ .fact {padding:22px}
+ .creator {padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <a href="#" class="logo">FACT<span>SCROLL.</span></a>
+ <div class="navright">
+  <a href="#feed">DISCOVER</a>
+  <a href="#creator">CREATOR</a>
+ </div>
+</nav>
+
+<header class="hero">
+ <small>✦ YOUR DAILY CURIOSITY DOSE</small>
+ <h1>SCROLL LESS.<br><span class="gradient">DISCOVER MORE.</span></h1>
+ <p>
+  An endless universe of fascinating facts.
+  Explore space, science, technology, history
+  and the mysteries hiding in our world.
+ </p>
+ <div class="hero-buttons">
+  <a href="#feed" class="btn primary">START EXPLORING ↗</a>
+  <button class="btn" onclick="randomFact()">SURPRISE ME ✦</button>
+ </div>
+</header>
+
+<div class="categories">
+ <button class="active" onclick="filterFacts('All',this)">✦ All</button>
+ <button onclick="filterFacts('Space',this)">🌌 Space</button>
+ <button onclick="filterFacts('Science',this)">🧬 Science</button>
+ <button onclick="filterFacts('Technology',this)">🤖 Technology</button>
+ <button onclick="filterFacts('History',this)">🏛️ History</button>
+ <button onclick="filterFacts('Mystery',this)">🔎 Mystery</button>
+</div>
+
+<main class="feed-wrap" id="feed">
+
+ <div class="feed-heading">
+  <h2>The discovery feed.</h2>
+  <span id="count">DISCOVERIES</span>
+ </div>
+
+ <div class="search-area">
+  <input id="search" placeholder="⌕ Search your curiosity..." oninput="render()">
+ </div>
+
+ <div id="factFeed"></div>
+
+ <div class="no-results" id="empty">
+  Nothing found. Try another search.
+ </div>
+
+ <button class="btn load-more" id="more" onclick="loadMore()">LOAD MORE DISCOVERIES ↓</button>
+
+</main>
+
+<section class="feed-wrap" id="creator">
+ <div class="creator">
+  <div class="creator-label">THE PERSON BEHIND FACTSCROLL</div>
+  <div class="creator-avatar">JN</div>
+  <h2>Jaywardhan Nandre</h2>
+  <p>
+   A student and tech enthusiast fascinated by science,
+   technology, creativity and the unknown.
+   Built from a simple idea: curiosity can take you anywhere.
+  </p>
+ </div>
+</section>
+
+<footer>
+ FACTSCROLL — A UNIVERSE OF DISCOVERIES.
+ <br>
+ Created by <span>Jaywardhan Nandre</span> · © 2026
+</footer>
+
+<script>
+const facts = [
+{
+cat:"Space",emoji:"🪐",title:"Saturn could float in water!",
+text:"Saturn has an average density lower than water. In an imaginary ocean large enough to hold it, the planet would theoretically float. Of course, no such ocean exists.",
+source:"NASA planetary science"
+},
+{
+cat:"Space",emoji:"🌌",title:"There are more stars than you can imagine.",
+text:"The observable universe is estimated to contain an enormous number of stars, often estimated around 10²² to 10²⁴. The exact number remains uncertain.",
+source:"Astronomy"
+},
+{
+cat:"Space",emoji:"☀️",title:"Sunlight takes time to reach Earth.",
+text:"Light from the Sun takes approximately 8 minutes and 20 seconds to reach Earth. When you look at the Sun, you are seeing it as it was a little over eight minutes ago.",
+source:"NASA"
+},
+{
+cat:"Space",emoji:"🌑",title:"The Moon is slowly moving away.",
+text:"The Moon is moving away from Earth at approximately 3.8 centimetres per year. Scientists measure this using laser reflectors placed on the lunar surface.",
+source:"NASA lunar research"
+},
+{
+cat:"Science",emoji:"🐙",title:"Octopuses have three hearts.",
+text:"An octopus has three hearts. Two pump blood towards the gills, while the third circulates blood through the rest of its body.",
+source:"Marine biology"
+},
+{
+cat:"Science",emoji:"⚡",title:"Lightning is incredibly hot.",
+text:"A lightning channel can heat the surrounding air to temperatures of around 30,000 kelvin, much hotter than the surface of the Sun.",
+source:"NOAA"
+},
+{
+cat:"Science",emoji:"🧬",title:"Your DNA contains an enormous amount of information.",
+text:"If stretched out, the DNA in a single human cell would measure roughly two metres. It is tightly packaged inside the microscopic cell nucleus.",
+source:"Genetics"
+},
+{
+cat:"Science",emoji:"🦈",title:"Sharks are older than trees.",
+text:"Shark ancestors existed hundreds of millions of years ago, before the first known forests and trees appeared on Earth.",
+source:"Palaeontology"
+},
+{
+cat:"Technology",emoji:"🤖",title:"AI learns patterns from data.",
+text:"Many modern artificial intelligence systems use machine learning. They identify statistical patterns in training data to generate predictions or responses.",
+source:"Computer science"
+},
+{
+cat:"Technology",emoji:"💻",title:"The first computer mouse was wooden.",
+text:"Douglas Engelbart and his team developed an early computer mouse prototype in the 1960s. Its casing was made from wood.",
+source:"Computer history"
+},
+{
+cat:"Technology",emoji:"🌐",title:"The World Wide Web and the Internet are different.",
+text:"The Internet is the global network infrastructure. The World Wide Web is a system of linked pages and resources accessed through that network.",
+source:"Internet history"
+},
+{
+cat:"Technology",emoji:"📱",title:"Your smartphone is a powerful computer.",
+text:"Modern smartphones combine processors, memory, cameras, sensors and wireless communication systems into a device small enough to fit in your pocket.",
+source:"Technology"
+},
+{
+cat:"History",emoji:"🏛️",title:"Oxford University is older than the Aztec Empire.",
+text:"Teaching at Oxford existed by 1096. The Aztec Empire emerged much later, in the 15th century.",
+source:"Historical records"
+},
+{
+cat:"History",emoji:"🧭",title:"An ancient Greek machine predicted astronomical events.",
+text:"The Antikythera Mechanism used intricate gears to model astronomical cycles. It is one of the most remarkable surviving examples of ancient mechanical engineering.",
+source:"Ancient history"
+},
+{
+cat:"History",emoji:"📚",title:"Paper was invented in ancient China.",
+text:"Paper-making is traditionally associated with Cai Lun in China during the Han dynasty, around the beginning of the second century CE.",
+source:"History of science"
+},
+{
+cat:"History",emoji:"🗺️",title:"The Great Wall is not one continuous wall.",
+text:"The Great Wall of China is a network of walls and fortifications built and rebuilt across different historical periods.",
+source:"Chinese history"
+},
+{
+cat:"Mystery",emoji:"📡",title:"The Wow! Signal remains unexplained.",
+text:"A strong, unusual radio signal detected in 1977 became famous in the search for extraterrestrial intelligence. Its origin has never been conclusively established.",
+source:"SETI research"
+},
+{
+cat:"Mystery",emoji:"🗿",title:"The Nazca Lines are enormous desert drawings.",
+text:"Ancient people in Peru created huge geoglyphs by removing darker surface stones to reveal lighter ground beneath. Their exact purposes are still debated.",
+source:"Archaeology"
+},
+{
+cat:"Mystery",emoji:"📜",title:"A manuscript still resists decipherment.",
+text:"The Voynich Manuscript is a historical illustrated book written in an undeciphered script. Its meaning and origin remain uncertain.",
+source:"Manuscript studies"
+},
+{
+cat:"Mystery",emoji:"🌊",title:"Much of the deep ocean remains unexplored.",
+text:"The deep sea is difficult to study because of darkness, pressure and distance. New expeditions continue to reveal unfamiliar organisms and environments.",
+source:"Ocean exploration"
+}
+];
+
+let category="All";
+let visible=8;
+let liked=new Set();
+let saved=new Set();
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function render() {
+ const query=document.getElementById("search").value.toLowerCase();
+ const list=facts.filter(f=>
+  (category==="All"||f.cat===category) &&
+  (f.title+" "+f.text+" "+f.cat).toLowerCase().includes(query)
+ );
+
+ document.getElementById("count").textContent=list.length+" DISCOVERIES";
+ document.getElementById("empty").style.display=list.length?"none":"block";
+
+ const shown=list.slice(0,visible);
+
+ document.getElementById("factFeed").innerHTML=shown.map((f)=>{
+  const i=facts.indexOf(f);
+  return `
+   <article class="fact" id="fact-${i}">
+    <div class="fact-top">
+     <span class="category">${f.cat.toUpperCase()}</span>
+     <span class="fact-number">#${String(i+1).padStart(3,"0")}</span>
+    </div>
+    <div class="fact-emoji">${f.emoji}</div>
+    <h3>${escapeHTML(f.title)}</h3>
+    <p>${escapeHTML(f.text)}</p>
+    <div class="fact-bottom">
+     <small>◈ ${escapeHTML(f.source)}</small>
+     <div class="actions">
+      <button class="action ${liked.has(i)?"liked":""}" onclick="toggleLike(${i},this)">
+       ${liked.has(i)?"♥":"♡"} Like
+      </button>
+      <button class="action ${saved.has(i)?"saved":""}" onclick="toggleSave(${i},this)">
+       ${saved.has(i)?"★":"☆"} Save
+      </button>
+      <button class="action" onclick="shareFact(${i})">↗ Share</button>
+     </div>
+    </div>
+   </article>
+  `;
+ }).join("");
+
+ document.getElementById("more").style.display=visible<list.length?"block":"none";
+}
+
+function filterFacts(cat,button) {
+ category=cat;
+ visible=8;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ render();
+}
+
+function loadMore() {
+ visible+=6;
+ render();
+}
+
+function toggleLike(i,button) {
+ if(liked.has(i)) liked.delete(i);
+ else liked.add(i);
+ render();
+}
+
+function toggleSave(i,button) {
+ if(saved.has(i)) saved.delete(i);
+ else saved.add(i);
+ render();
+}
+
+async function shareFact(i) {
+ const f=facts[i];
+ const message=f.title+"\n\n"+f.text+"\n\nVia FACTSCROLL";
+ try {
+  if(navigator.share) {
+   await navigator.share({title:f.title,text:message});
+  } else if(navigator.clipboard) {
+   await navigator.clipboard.writeText(message);
+   alert("Fact copied to clipboard!");
+  } else {
+   alert(message);
+  }
+ } catch(e) {
+  if(e.name!=="AbortError") alert("Unable to share this fact.");
+ }
+}
+
+function randomFact() {
+ const i=Math.floor(Math.random()*facts.length);
+ category="All";
+ visible=facts.length;
+ document.getElementById("search").value="";
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ document.querySelector(".categories button").classList.add("active");
+ render();
+ document.getElementById("fact-"+i).scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+render();
+</script>
+
+</body>
+</html>
